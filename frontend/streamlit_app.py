@@ -1,7 +1,8 @@
 import streamlit as st
 import requests
 
-API_URL = "http://127.0.0.1:8000/calculate"
+
+API_URL = "http://backend-service:8000/calculate"
 
 st.set_page_config(page_title="Scientific Calculator", layout="centered")
 
@@ -31,26 +32,21 @@ if clear:
     st.session_state.history = []
     st.experimental_rerun()
 
-# Calculate result
 if calculate and expression:
     try:
         response = requests.post(API_URL, json={"expression": expression})
 
+        st.write("STATUS:", response.status_code)
+        st.write("RESPONSE:", response.text)
+
         if response.status_code == 200:
             result = response.json()["result"]
-
-            # Save history
-            st.session_state.history.insert(0, (expression, result))
-            st.session_state.history = st.session_state.history[:10]
-
             st.success(f"Result: {result}")
-
         else:
-            error_msg = response.json().get("detail", "Error occurred")
-            st.error(f"Error: {error_msg}")
+            st.error(f"Error: {response.text}")
 
-    except requests.exceptions.ConnectionError:
-        st.error("⚠️ FastAPI server is not running. Start it first!")
+    except Exception as e:
+        st.error(f"ERROR: {str(e)}")
 
 # Quick buttons
 st.markdown("### ⚡ Quick Functions")

@@ -1,21 +1,31 @@
-# Byte-compiled / optimized / DLL files
-__pycache__/
+
+
+.aws/
+*.pem
+*.key
+credentials
+config
+
+
+
+**pycache**/
 *.py[cod]
 *$py.class
 
-# Virtual environments
+
 venv/
 .venv/
 env/
 ENV/
 
-# Distribution / packaging
+
 build/
 dist/
 *.egg-info/
 .eggs/
 
-# Python tooling caches
+
+
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
@@ -23,14 +33,33 @@ dist/
 .coverage.*
 htmlcov/
 
-# Environment files
+
 .env
 .env.*
 
-# IDE/editor settings
+
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+.terraform
+.terraform.lock.hcl.
+
 .vscode/
 .idea/
 
+
 # OS files
+
 .DS_Store
 Thumbs.db
+
+
+
+*.tar
+*.img
+
+
+*.log
+*.tmp
+*.bak

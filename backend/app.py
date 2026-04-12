@@ -10,7 +10,7 @@ app = FastAPI(title="Scientific Calculator API", version="1.0.0")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://127.0.0.1:5173", "http://localhost:5173"],
+    allow_origins=["*"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -57,7 +57,7 @@ def safe_eval(expr: str) -> Any:
         if isinstance(node, ast.Expression):
             return _eval(node.body)
 
-        if isinstance(node, ast.Constant):  # Python 3.8+
+        if isinstance(node, ast.Constant):  
             if isinstance(node.value, (int, float)):
                 return node.value
             raise HTTPException(status_code=400, detail="Only numeric constants are allowed")
